@@ -19,13 +19,10 @@ export const repos = {
   site: "https://github.com/emaforlin/deltasim-web",
 };
 
-/**
- * Where to get the software. There is no ready-made file yet, so for now it is the repository of
- * the firmware and the exporter, where the releases will be published too.
- */
+/** The link to the downloads page, in the header and the footer. */
 export const downloads = {
   label: "Descargas",
-  href: repos.dash,
+  href: "/downloads",
 };
 
 export const meta = {
@@ -425,6 +422,39 @@ export const footer = {
   imagesNote:
     "Las imágenes son renders de nuestro prototipo. La placa se compra aparte y la carcasa todavía no se consigue.",
   copyright: "© 2026 E22 Labs",
+};
+
+/**
+ * /downloads. Fixed links only: the page asks GitHub for nothing. `status` says whether there is
+ * something to download; when the first firmware release is out, reword its status and the lead.
+ * The Companion App gets a link when it exists: it will be released from a repository of its own.
+ */
+export const downloadsPage = {
+  title: "Descargas — Delta D0 by E22 Labs",
+  description:
+    "Dónde conseguir el firmware de Delta D0, qué se puede usar hoy y qué llega más adelante.",
+  heading: "Descargas",
+  lead: "Todo el software es gratis. Todavía no hay archivos listos para bajar: por ahora el firmware se compila desde el código, que está en GitHub con los pasos.",
+  items: [
+    {
+      title: "Firmware",
+      status: "Archivo listo: próximamente",
+      links: [
+        { label: "Ver los Releases en GitHub", href: `${repos.dash}/releases/` },
+        { label: "Cómo compilar el firmware", href: `${repos.dash}#esp-idf-firmware` },
+      ],
+    },
+    {
+      title: "Delta Companion App",
+      status: "Próximamente",
+      links: [],
+    },
+  ],
+  board: {
+    heading: "¿Todavía no tenés la placa?",
+    body: "El firmware funciona en un modelo puntual, con táctil o sin táctil, y hay otros muy parecidos que no sirven.",
+    link: { label: "Qué revisar antes de comprarla", href: "/board" },
+  },
 };
 
 /** Buying guide at /board. Board facts come from Waveshare's product page and wiki. */
