@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 import { comingSoon } from '../lib/flags';
 
 /** Every page meant to be found. The 404 is left out on purpose. */
-const pages = ['/', '/board', '/privacidad'];
+const pages = ['/', '/downloads', '/board', '/privacidad'];
 
 export const GET: APIRoute = ({ site }) => {
   const base = site ?? new URL('https://delta.e22labs.com');

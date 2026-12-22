@@ -1,0 +1,129 @@
+---
+// Where to get the software: what can be used today and what is still to come. Fixed links, no requests.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComingSoonPage from '../components/ComingSoonPage.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { downloadsPage } from '../content/landing';
+import { comingSoon } from '../lib/flags';
+
+const { items, board } = downloadsPage;
+---
+
+{comingSoon ? <ComingSoonPage /> : (
+<BaseLayout
+  title={downloadsPage.title}
+  description={downloadsPage.description}
+  path="/downloads"
+>
+  <SiteHeader />
+
+  <main>
+    <section class="section">
+      <div class="container downloads">
+        <h1>{downloadsPage.heading}</h1>
+        <p class="downloads__lead">{downloadsPage.lead}</p>
+
+        <ul class="downloads__list" role="list">
+          {items.map((item) => (
+            <li class="downloads__item">
+              <h2 class="downloads__title">
+                {item.title}
+                <span class="downloads__status font-mono">{item.status}</span>
+              </h2>
+              <div>
+                <p class="downloads__body">{item.body}</p>
+                {item.links.length > 0 && (
+                  <p class="downloads__links">
+                    {item.links.map((link) => (
+                      <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container downloads">
+        <h2>{board.heading}</h2>
+        <p class="downloads__lead downloads__lead--board">{board.body}</p>
+        <p class="downloads__links"><a href={board.link.href}>{board.link.label} &rarr;</a></p>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+)}
+
+<style>
+  .downloads {
+    max-width: 56rem;
+  }
+
+  .downloads__lead {
+    margin-block: var(--space-5) var(--space-12);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .downloads__lead--board {
+    margin-bottom: var(--space-5);
+  }
+
+  .downloads__list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .downloads__item {
+    display: grid;
+    gap: var(--space-4) var(--space-8);
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 768px) {
+    .downloads__item {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
+  .downloads__title {
+    font-size: 1.25rem;
+  }
+
+  .downloads__status {
+    display: block;
+    margin-top: var(--space-2);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+  }
+
+  .downloads__body {
+    line-height: 1.7;
+  }
+
+  .downloads__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+  }
+
+  .downloads__body + .downloads__links {
+    margin-top: var(--space-4);
+  }
+
+  .downloads__links a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

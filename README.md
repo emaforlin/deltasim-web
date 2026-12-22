@@ -35,7 +35,7 @@ The site can display a **"Coming Soon…"** screen instead of the landing page, 
 | `PUBLIC_COMING_SOON`         | Result                                                                                                            |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `"true"`                     | All routes (`/`, `/privacidad`, and any URL) display "Coming Soon" with `noindex`. No other pages are accessible. |
-| any other value or undefined | Standard site (landing, `/board` and privacy).                                                                    |
+| any other value or undefined | Standard site (landing, `/downloads`, `/board` and privacy).                                                                    |
 
 To enable or disable it, change the GitHub Actions variable `PUBLIC_COMING_SOON` (Settings → Secrets and variables → Actions → Variables) and run `pages.yml` again.
 
