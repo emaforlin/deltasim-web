@@ -1,0 +1,5 @@
+# A new Orca worktree installs its dependencies before its agent starts.
+scripts:
+  setup: |
+    npm ci
+setupAgentStartupPolicy: wait-for-setup

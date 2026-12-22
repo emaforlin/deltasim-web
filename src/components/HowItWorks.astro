@@ -1,0 +1,48 @@
+---
+import { howItWorks } from '../content/landing';
+---
+
+<section id="how-it-works" class="section">
+  <div class="container">
+    <header class="section__header">
+      <h2>{howItWorks.heading}</h2>
+    </header>
+    <ol class="steps" role="list">
+      {howItWorks.steps.map((step) => (
+        <li class="step">
+          <span class="step__number font-mono" aria-hidden="true">{step.number}</span>
+          <h3 class="step__heading">{step.heading}</h3>
+          <p class="step__body">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-10) var(--space-8);
+  }
+
+  .step {
+    padding-top: var(--space-5);
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent);
+  }
+
+  .step__number {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .step__heading {
+    margin-block: var(--space-6) var(--space-3);
+    font-size: 1.25rem;
+  }
+
+  .step__body {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+</style>

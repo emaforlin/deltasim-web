@@ -1,0 +1,72 @@
+---
+// The end of the page: where the project lives.
+import { finalCta } from '../content/landing';
+---
+
+<section id="github" class="final-cta section">
+  <div class="container final-cta__inner">
+    <header class="final-cta__header">
+      <h2>{finalCta.heading}</h2>
+      <p class="final-cta__lead">{finalCta.lead}</p>
+    </header>
+    <ul class="final-cta__list" role="list">
+      {finalCta.links.map((link) => (
+        <li class="final-cta__item">
+          <a href={link.href} class="final-cta__link" target="_blank" rel="noopener noreferrer">
+            {link.label} &rarr;
+          </a>
+          <p class="final-cta__description">{link.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .final-cta {
+    background-color: var(--color-surface);
+  }
+
+  .final-cta__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  @media (min-width: 768px) {
+    .final-cta__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+    }
+  }
+
+  .final-cta__header {
+    align-self: start;
+  }
+
+  .final-cta__lead {
+    margin-top: var(--space-5);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .final-cta__list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .final-cta__item {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .final-cta__link {
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+
+  .final-cta__description {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+import Logo from './Logo.astro';
+import { footer } from '../content/landing';
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <Logo />
+      <p class="site-footer__tagline text-muted">{footer.tagline}</p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Redes y contacto">
+      <a href={footer.links.downloads.href} class="site-footer__link" target="_blank" rel="noopener noreferrer">
+        {footer.links.downloads.label}
+      </a>
+      <a href={footer.links.github.href} class="site-footer__link" target="_blank" rel="noopener noreferrer">
+        {footer.links.github.label}
+      </a>
+      <a href={footer.links.instagram.href} class="site-footer__link" target="_blank" rel="noopener noreferrer">
+        {footer.links.instagram.label}
+      </a>
+      <a href={footer.links.email.href} class="site-footer__link">
+        {footer.links.email.label}
+      </a>
+      <a href={footer.links.privacy.href} class="site-footer__link">
+        {footer.links.privacy.label}
+      </a>
+    </nav>
+
+    <p class="site-footer__copy text-muted">{footer.copyright}</p>
+
+    <p class="site-footer__note text-muted">{footer.imagesNote}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-12);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__inner {
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+    }
+  }
+
+  .site-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .site-footer__tagline {
+    font-size: 0.8125rem;
+    font-family: var(--font-mono, monospace);
+  }
+
+  .site-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-6);
+    justify-content: start;
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__nav {
+      justify-content: center;
+    }
+  }
+
+  .site-footer__link {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+  }
+
+  .site-footer__link:hover {
+    color: var(--color-accent);
+  }
+
+  .site-footer__copy,
+  .site-footer__note {
+    font-size: 0.8125rem;
+  }
+
+  .site-footer__note {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+</style>

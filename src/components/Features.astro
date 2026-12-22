@@ -1,0 +1,74 @@
+---
+import FeatureSection from "./FeatureSection.astro";
+import ProductShot from "./ProductShot.astro";
+import back from "../assets/renders/back.webp";
+import exploded from "../assets/renders/exploded.webp";
+import corner from "../assets/renders/delta-demo/corner.webp";
+import SkinCarousel from "./SkinCarousel.astro";
+import rig from "../assets/renders/delta-demo/rig.webp";
+import track from "../assets/photos/simuladores.jpg";
+import { features } from "../content/landing";
+
+const { skins, simulators, telemetry, controls, housing } = features;
+const sizes = "(min-width: 1280px) 720px, (min-width: 900px) 56vw, 100vw";
+---
+
+<FeatureSection id="skins" {...skins}>
+  <SkinCarousel />
+</FeatureSection>
+
+<FeatureSection id="simuladores" {...simulators} reverse>
+  <ProductShot
+    src={track}
+    alt={simulators.imageAlt}
+    sizes={sizes}
+    variant="framed"
+    ratio="16 / 9"
+  />
+</FeatureSection>
+
+<FeatureSection id="telemetria" {...telemetry}>
+  <ProductShot
+    src={corner}
+    alt={telemetry.imageAlt}
+    sizes={sizes}
+    variant="framed"
+  />
+</FeatureSection>
+
+<FeatureSection id="control" {...controls} reverse>
+  <figure class="captioned">
+    <ProductShot
+      src={rig}
+      alt={controls.imageAlt}
+      sizes={sizes}
+      variant="framed"
+      ratio="3 / 2"
+    />
+    <figcaption>{controls.caption}</figcaption>
+  </figure>
+</FeatureSection>
+
+
+<FeatureSection id="carcasa" {...housing} reverse>
+  <ProductShot src={exploded} alt={housing.imageAlt} sizes={sizes} />
+  <ProductShot
+    src={back}
+    alt={housing.detailAlt}
+    sizes={sizes}
+    ratio="3 / 2"
+    position="40% 50%"
+  />
+</FeatureSection>
+
+<style>
+  .captioned {
+    margin: 0;
+  }
+
+  .captioned figcaption {
+    margin-top: var(--space-3);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+</style>

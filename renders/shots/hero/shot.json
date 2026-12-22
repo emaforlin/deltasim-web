@@ -1,0 +1,42 @@
+{
+  "width": 2560,
+  "height": 1440,
+  "bloom": 0.1,
+  "camera": {
+    "position": [
+      185,
+      70,
+      -430
+    ],
+    "target": [
+      -2,
+      -3,
+      10
+    ],
+    "fov": 35,
+    "aperture": 0,
+    "focus": 0
+  },
+  "screen": {
+    "center": [
+      0,
+      1.02,
+      1.97
+    ],
+    "size": [
+      154.88,
+      86.72
+    ],
+    "brightness": 1.0
+  },
+  "glow": {
+    "columns": 6,
+    "rows": [
+      0,
+      0.17,
+      0.5,
+      1
+    ],
+    "max": 0.05899
+  }
+}

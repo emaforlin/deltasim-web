@@ -1,0 +1,92 @@
+---
+// One strength of the product: text on one side, its picture (the slot) on the other.
+interface Props {
+  id: string;
+  heading: string;
+  body?: string;
+  points?: string[];
+  note?: string;
+  /** On desktop, put the picture on the left */
+  reverse?: boolean;
+}
+
+import { withTerms } from '../lib/terms';
+const { id, heading, body, points, note, reverse = false } = Astro.props;
+const seen = new Set<string>();
+---
+
+<section id={id} class:list={['feature', { 'feature--reverse': reverse }]}>
+  <div class="container feature__inner">
+    <div class="feature__text reveal">
+      <h2>{heading}</h2>
+      {body && <p class="feature__body" set:html={withTerms(body, seen)} />}
+      {points && (
+        <ul class="feature__points" role="list">
+          {points.map((point) => <li set:html={withTerms(point, seen)} />)}
+        </ul>
+      )}
+      {note && <p class="feature__note">{note}</p>}
+    </div>
+    <div class="feature__visual reveal">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature {
+    padding-block: clamp(var(--space-12), 8vw, 7.5rem);
+  }
+
+  .feature__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  .feature__visual {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 900px) {
+    .feature__inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(var(--space-10), 6vw, var(--space-24));
+    }
+
+    .feature--reverse .feature__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .feature--reverse .feature__visual {
+      order: -1;
+    }
+  }
+
+  .feature__body {
+    margin-top: var(--space-5);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .feature__points {
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .feature__points li {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.9375rem;
+  }
+
+  .feature__note {
+    margin-top: var(--space-4);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+</style>

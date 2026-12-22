@@ -1,0 +1,56 @@
+---
+// What is planned but not available yet, apart from the strengths on purpose.
+import { roadmap } from '../content/landing';
+---
+
+<section id="en-camino" class="section section--alt">
+  <div class="container section__split">
+    <header class="section__header">
+      <h2>{roadmap.heading}</h2>
+      <p class="roadmap__lead">{roadmap.lead}</p>
+    </header>
+    <ul class="roadmap__list" role="list">
+      {roadmap.items.map((item) => (
+        <li class="roadmap__item">
+          <h3 class="roadmap__title">{item.title}</h3>
+          <p class="roadmap__description">{item.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .roadmap__lead {
+    margin-top: var(--space-5);
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .roadmap__list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .roadmap__item {
+    display: grid;
+    gap: var(--space-1) var(--space-6);
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 640px) {
+    .roadmap__item {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+
+  .roadmap__title {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .roadmap__description {
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+  }
+</style>

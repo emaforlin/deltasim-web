@@ -1,0 +1,67 @@
+---
+// The whole product at a glance: the four pieces that make one dash.
+import { ecosystem } from "../content/landing";
+import { withTerms } from "../lib/terms";
+const seen = new Set<string>();
+---
+
+<section id="ecosistema" class="section">
+  <div class="container">
+    <header class="section__header">
+      <h2>{ecosystem.heading}</h2>
+      <p class="eco__lead" set:html={withTerms(ecosystem.lead, seen)} />
+    </header>
+    <ol class="eco__grid" role="list">
+      {ecosystem.items.map((item, i) => (
+        <li class="eco__item">
+          <span class="eco__number font-mono" aria-hidden="true">
+            0{i + 1}
+          </span>
+          <h3 class="eco__title">
+            {item.title}
+            {item.soon && (
+              <span class="eco__soon font-mono">{ecosystem.soonLabel}</span>
+            )}
+          </h3>
+          <p class="eco__body" set:html={withTerms(item.body, seen)} />
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .eco__lead {
+    margin-top: var(--space-5);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+  .eco__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-10) var(--space-8);
+  }
+  .eco__item {
+    padding-top: var(--space-5);
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent);
+  }
+  .eco__number {
+    font-size: 0.875rem;
+    color: var(--color-accent);
+  }
+  .eco__title {
+    margin-block: var(--space-5) var(--space-3);
+    font-size: 1.25rem;
+  }
+  .eco__soon {
+    margin-left: var(--space-2);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+  }
+  .eco__body {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+</style>

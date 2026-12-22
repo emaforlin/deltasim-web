@@ -1,0 +1,143 @@
+---
+import ProductShot from './ProductShot.astro';
+import heroShot from '../assets/renders/delta-demo/hero.webp';
+import { hero, repos } from '../content/landing';
+import { withTerms } from '../lib/terms';
+
+// Split the tagline on the newline so we can wrap it nicely
+const taglineLines = hero.tagline.split('\n');
+---
+
+<section id="hero" class="hero">
+  <div class="container hero__inner">
+    <div class="hero__head">
+      <p class="hero__label font-mono">{hero.mono}</p>
+      <h1 class="hero__tagline">
+        {taglineLines.map((line) => (
+          <span>{line}</span>
+        ))}
+      </h1>
+    </div>
+    {/* The LCP element */}
+    <div class="hero__media">
+      <ProductShot
+        src={heroShot}
+        alt={hero.mediaAlt}
+        sizes="(min-width: 1280px) 800px, (min-width: 1024px) 60vw, 100vw"
+        ratio="3 / 2"
+        position="42% 50%"
+        priority
+      />
+      <p class="hero__note">{hero.mediaNote}</p>
+    </div>
+    <div class="hero__body">
+      <p class="hero__lead" set:html={withTerms(hero.lead)} />
+      <ul class="hero__pieces font-mono" role="list">
+        {hero.pieces.map((piece) => <li>{piece}</li>)}
+      </ul>
+      <a href={repos.dash} class="button button--primary hero__cta" target="_blank" rel="noopener noreferrer">
+        {hero.ctaLabel}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    overflow: hidden;
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  /* Phone: title, picture, text and button. */
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__media {
+    margin-inline: calc(var(--container-gutter) * -1);
+  }
+
+  .hero__label {
+    margin-bottom: var(--space-4);
+    font-size: 0.8125rem;
+    color: var(--color-accent);
+  }
+
+  .hero__tagline {
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(2.25rem, 4.4vw + 0.25rem, 4.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__note {
+    max-width: none;
+    padding-inline: var(--container-gutter);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .hero__body {
+    margin-top: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .hero__cta {
+    align-self: start;
+  }
+
+  .hero__pieces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: calc(var(--space-3) * -1);
+    font-size: 0.75rem;
+  }
+  .hero__pieces li {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+  }
+  .hero__lead {
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 0.5vw + 0.875rem, 1.1875rem);
+    line-height: 1.6;
+    max-width: 42ch;
+  }
+
+  /* Desktop: title, text and button on the left; the picture on the right. */
+  @media (min-width: 1024px) {
+    .hero {
+      padding-block: var(--space-8) var(--space-16);
+    }
+
+    .hero__inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: 1fr auto auto 1fr;
+      column-gap: var(--space-8);
+      min-height: min(100dvh - var(--header-height) - 6rem, 46rem);
+    }
+
+    .hero__head {
+      grid-area: 2 / 1;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero__body {
+      grid-area: 3 / 1;
+      margin-top: 0;
+    }
+
+    .hero__media {
+      grid-area: 1 / 2 / -1 / 3;
+      align-self: center;
+      margin-inline: 0 -4vw;
+    }
+  }
+</style>

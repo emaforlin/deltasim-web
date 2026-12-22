@@ -1,0 +1,77 @@
+---
+import Logo from './Logo.astro';
+import { downloads, header, repos } from '../content/landing';
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <Logo />
+    <nav class="site-header__nav" aria-label="Navegación principal">
+      <a href={downloads.href} class="site-header__link" target="_blank" rel="noopener noreferrer">
+        {header.downloadsLabel}
+      </a>
+      <a href={repos.dash} class="button button--primary site-header__cta" target="_blank" rel="noopener noreferrer">
+        {header.ctaLabel}
+      </a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-height);
+    background-color: color-mix(in srgb, var(--color-bg) 90%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    height: 100%;
+  }
+
+  .site-header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  /* Hidden on the narrowest screens, where only the GitHub button fits next to the logo.
+     The footer has the same link. */
+  .site-header__link {
+    display: none;
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+  }
+
+  .site-header__link:hover {
+    color: var(--color-accent);
+  }
+
+  @media (min-width: 480px) {
+    .site-header__link {
+      display: inline;
+    }
+  }
+
+  /* The whole label has to fit next to the logo at 360px */
+  .site-header__cta {
+    padding: 0.6875rem var(--space-3);
+    font-size: 0.8125rem;
+  }
+
+  @media (min-width: 640px) {
+    .site-header__cta {
+      padding-inline: var(--space-5);
+      font-size: 0.9375rem;
+    }
+  }
+</style>

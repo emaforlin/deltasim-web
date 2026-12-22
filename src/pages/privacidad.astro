@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComingSoonPage from '../components/ComingSoonPage.astro';
+import Logo from '../components/Logo.astro';
+import { privacyPage } from '../content/landing';
+import { comingSoon } from '../lib/flags';
+---
+
+{comingSoon ? <ComingSoonPage /> : (
+<BaseLayout
+  title={privacyPage.title}
+  description={privacyPage.description}
+  path="/privacidad"
+>
+  <header class="priv-header">
+    <div class="container">
+      <Logo />
+    </div>
+  </header>
+
+  <main class="priv-main">
+    <article class="container priv-article">
+      <div class="priv-meta text-muted">
+        <p class="font-mono">Actualizado: {privacyPage.updated}</p>
+      </div>
+
+      <h1>{privacyPage.heading}</h1>
+
+      {privacyPage.sections.map((section) => (
+        <section class="priv-section">
+          <h2>{section.heading}</h2>
+          <p>{section.body}</p>
+          {section.link && (
+            <a href={section.link.href} class="priv-back__link" target="_blank" rel="noopener noreferrer">{section.link.label}</a>
+          )}
+        </section>
+      ))}
+
+      <p class="priv-back">
+        <a href="/" class="priv-back__link">&larr; Volver al inicio</a>
+      </p>
+    </article>
+  </main>
+</BaseLayout>
+)}
+
+<style>
+  .priv-header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .priv-main {
+    padding-block: var(--space-20);
+  }
+
+  .priv-article {
+    max-width: 56rem;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+
+  .priv-meta {
+    font-size: 0.875rem;
+  }
+
+  .priv-article h1 {
+    border-bottom: 2px solid var(--color-accent);
+    padding-bottom: var(--space-4);
+  }
+
+  .priv-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .priv-section h2 {
+    font-size: 1.125rem;
+    color: var(--color-accent);
+  }
+
+  .priv-section p {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .priv-back {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .priv-back__link {
+    color: var(--color-accent);
+    font-size: 0.9375rem;
+    transition: opacity var(--transition-fast);
+  }
+
+  .priv-back__link:hover {
+    opacity: 0.8;
+  }
+</style>

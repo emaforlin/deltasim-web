@@ -1,0 +1,75 @@
+---
+// The offer: what the reader brings and what the project gives.
+import { byoh } from '../content/landing';
+import { withTerms } from '../lib/terms';
+const seen = new Set<string>();
+---
+
+<section id="byoh" class="section section--alt">
+  <div class="container">
+    <header class="section__header">
+      <h2>{byoh.heading}</h2>
+      <p class="byoh__lead" set:html={withTerms(byoh.lead, seen)} />
+    </header>
+    <div class="byoh__columns">
+      {byoh.columns.map((column) => (
+        <div>
+          <h3 class="byoh__title">{column.title}</h3>
+          <ul class="byoh__list" role="list">
+            {column.items.map((item) => <li set:html={withTerms(item, seen)} />)}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="byoh__price">{byoh.price}</p>
+    <p class="byoh__note">{byoh.note}</p>
+    <p class="byoh__guide"><a href={byoh.guideLink.href}>{byoh.guideLink.label} &rarr;</a></p>
+  </div>
+</section>
+
+<style>
+  .byoh__lead {
+    margin-top: var(--space-5);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .byoh__columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-10) clamp(var(--space-8), 5vw, var(--space-16));
+  }
+
+  .byoh__title {
+    margin-bottom: var(--space-5);
+    font-size: 1.25rem;
+  }
+
+  .byoh__list {
+    border-top: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent);
+  }
+
+  .byoh__list li {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .byoh__price {
+    margin-bottom: var(--space-4);
+    margin-top: var(--space-8);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .byoh__note {
+    margin-top: var(--space-4);
+    padding-left: var(--space-5);
+    border-left: 2px solid var(--color-accent);
+    line-height: 1.7;
+  }
+
+  .byoh__guide {
+    margin-top: var(--space-5);
+    color: var(--color-accent);
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+// Every term with a special meaning in the project, in one place.
+import { glossary } from '../content/landing';
+---
+<section id="glosario" class="section section--alt">
+  <div class="container section__split">
+    <header class="section__header">
+      <h2>{glossary.heading}</h2>
+      <p class="glossary__lead">{glossary.lead}</p>
+    </header>
+    <dl class="glossary__list">
+      {glossary.terms.map((item) => (
+        <div class="glossary__item" id={`glosario-${item.id}`}>
+          <dt>{item.term}</dt>
+          <dd>{item.definition}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+<style>
+  .glossary__lead {
+    margin-top: var(--space-5);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+  .glossary__list {
+    border-top: 1px solid var(--color-border);
+  }
+  .glossary__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .glossary__item dt {
+    font-weight: 600;
+  }
+  .glossary__item dd {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+  @media (min-width: 640px) {
+    .glossary__item {
+      grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+</style>

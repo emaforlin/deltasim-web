@@ -1,0 +1,16 @@
+---
+// Página "Próximamente" completa (layout + meta + contenido).
+// La usan index, privacidad y la 404 cuando el flag `comingSoon` está activo,
+// para que ninguna ruta exponga contenido real mientras el flag está encendido.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ComingSoon from "./ComingSoon.astro";
+---
+
+<BaseLayout
+  title="Delta D0 by E22 Labs — Próximamente"
+  description="Delta D0, el software para armar tu propio dash de sim racing, está en camino."
+  path="/"
+  noindex
+>
+  <ComingSoon />
+</BaseLayout>

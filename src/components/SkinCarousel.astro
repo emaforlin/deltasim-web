@@ -1,0 +1,365 @@
+---
+// A row of skins, one render of the dash each, with its name and a sentence. Scroll-snap does the
+// sliding; the script only keeps the buttons and the dots in step. With one skin it is a picture.
+import type { ImageMetadata } from 'astro';
+import ProductShot from './ProductShot.astro';
+import { features } from '../content/landing';
+
+const { showcase } = features.skins;
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/renders/*/front.webp', { eager: true });
+
+const slides = showcase.items.map((item) => {
+  const shot = shots[`../assets/renders/${item.id}/front.webp`];
+  if (!shot) throw new Error(`SkinCarousel: no front.webp in src/assets/renders/${item.id}`);
+  return { ...item, src: shot.default };
+});
+const sizes = '(min-width: 1280px) 720px, (min-width: 900px) 56vw, 100vw';
+const many = slides.length > 1;
+---
+
+<section
+  class="carousel"
+  aria-roledescription="carousel"
+  aria-label={showcase.label}
+  data-carousel
+  data-autoplay={many ? showcase.autoplaySeconds : undefined}
+  data-pause-label={showcase.pause}
+  data-play-label={showcase.play}
+>
+  <div class="carousel__stage">
+    <ul class="carousel__track" role="list" tabindex={many ? 0 : undefined} data-track>
+      {slides.map((slide, i) => (
+        <li
+          class="carousel__slide"
+          role={many ? 'group' : undefined}
+          aria-roledescription={many ? 'slide' : undefined}
+          aria-label={many ? `${i + 1} de ${slides.length}` : undefined}
+        >
+          <ProductShot src={slide.src} alt={slide.alt} sizes={sizes} ratio="3 / 2" />
+          <p class="carousel__caption">
+            <strong>{slide.name}</strong>
+            <span>{slide.blurb}</span>
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    {many && (
+      <div class="carousel__overlay">
+        <button type="button" class="carousel__arrow carousel__arrow--prev" data-prev aria-label={showcase.previous}>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" /></svg>
+        </button>
+        <button type="button" class="carousel__arrow carousel__arrow--next" data-next aria-label={showcase.next}>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+        </button>
+        <div class="carousel__bar">
+          <div class="carousel__dots">
+            {slides.map((slide) => (
+              <button
+                type="button"
+                class="carousel__dot"
+                data-dot
+                aria-label={`${showcase.goTo} ${slide.name}`}
+              />
+            ))}
+          </div>
+          <button type="button" class="carousel__toggle" data-toggle hidden aria-label={showcase.pause}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path data-icon-pause d="M5.5 3.5v9M10.5 3.5v9" />
+              <path data-icon-play data-off d="M5 3l8 5-8 5z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .carousel {
+    min-width: 0;
+  }
+  .carousel__track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-radius: var(--radius-lg);
+  }
+  .carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+  .carousel__track:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel__track {
+      scroll-behavior: smooth;
+    }
+  }
+  .carousel__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: center;
+  }
+  .carousel__caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    max-width: none;
+    margin-top: var(--space-3);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+  .carousel__caption strong {
+    font-size: 1rem;
+    color: var(--color-text);
+  }
+  .carousel__stage {
+    position: relative;
+  }
+
+  /* The controls sit over the picture, which is 3:2 and at the top of each slide. They are
+     quiet: dark glass, thin line, no colour. They show while the visitor is moving the pointer,
+     touching or focusing the carousel, and fade out after a moment (see the script). */
+  .carousel__overlay {
+    position: absolute;
+    inset: 0 0 auto;
+    aspect-ratio: 3 / 2;
+    pointer-events: none;
+  }
+  .carousel__arrow,
+  .carousel__bar {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  :global([data-carousel][data-active]) .carousel__arrow,
+  :global([data-carousel][data-active]) .carousel__bar {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carousel__arrow,
+    .carousel__bar {
+      transition: none;
+    }
+  }
+
+  .carousel__arrow,
+  .carousel__toggle {
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background-color: rgb(14 15 17 / 0.55);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: rgb(255 255 255 / 0.8);
+  }
+  .carousel__arrow {
+    top: 50%;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-top: -1.125rem;
+    border-radius: 999px;
+  }
+  .carousel__arrow--prev {
+    left: var(--space-3);
+  }
+  .carousel__arrow--next {
+    right: var(--space-3);
+  }
+  .carousel__arrow:hover:not(:disabled),
+  .carousel__toggle:hover {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.3);
+  }
+  .carousel__arrow:disabled {
+    opacity: 0.3 !important;
+    cursor: default;
+  }
+  @media (pointer: coarse) {
+    .carousel__arrow {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-top: -1.375rem;
+    }
+  }
+  .carousel__arrow svg,
+  .carousel__toggle svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .carousel__toggle[hidden],
+  .carousel__toggle [data-off] {
+    display: none;
+  }
+  .carousel__arrow:focus-visible,
+  .carousel__toggle:focus-visible,
+  .carousel__dot:focus-visible {
+    outline: 2px solid rgb(255 255 255 / 0.85);
+    outline-offset: 2px;
+  }
+
+  /* Position and pause, together, at the bottom of the picture */
+  .carousel__bar {
+    left: 50%;
+    bottom: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0.375rem 0.75rem;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 999px;
+    background-color: rgb(14 15 17 / 0.55);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transform: translateX(-50%);
+  }
+  .carousel__dots {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  /* The dot is small to look at and big enough to tap; the current one is a short bar */
+  .carousel__dot {
+    position: relative;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 999px;
+    background-color: rgb(255 255 255 / 0.3);
+    transition: width 0.25s, background-color 0.25s;
+  }
+  .carousel__dot::after {
+    content: '';
+    position: absolute;
+    inset: -0.875rem -0.25rem;
+  }
+  .carousel__dot[aria-current='true'] {
+    width: 1.125rem;
+    background-color: rgb(255 255 255 / 0.9);
+  }
+  .carousel__toggle {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('[data-track]');
+    const prev = carousel.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = carousel.querySelector<HTMLButtonElement>('[data-next]');
+    const dots = [...carousel.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    if (!track || !prev || !next) return;
+
+    const count = dots.length;
+    const current = () => Math.min(count - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
+    const goTo = (index: number) =>
+      track.scrollTo({ left: Math.min(count - 1, Math.max(0, index)) * track.clientWidth });
+
+    // "Next" never ends: after the last skin it goes back to the first.
+    const forward = () => goTo(current() === count - 1 ? 0 : current() + 1);
+
+    let frame = 0;
+    const update = () => {
+      const index = current();
+      prev.disabled = index === 0;
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+    };
+
+    track.addEventListener('scroll', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    });
+    window.addEventListener('resize', update);
+    prev.addEventListener('click', () => goTo(current() - 1));
+    next.addEventListener('click', forward);
+    dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+    // Automatic change: every N seconds, back to the first after the last. It stops while the
+    // pointer or the focus is on the carousel, while it is off screen or the tab is hidden, and
+    // after "pause". It never starts with reduced motion.
+    const seconds = Number(carousel.dataset.autoplay);
+    const toggle = carousel.querySelector<HTMLButtonElement>('[data-toggle]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (seconds > 0 && toggle && !reduced.matches) {
+      let paused = false; // the visitor's choice
+      let holding = false; // pointer or focus on the carousel
+      let visible = false;
+      let timer = 0;
+
+      const run = () => {
+        window.clearInterval(timer);
+        if (!paused && !holding && visible && !document.hidden) timer = window.setInterval(forward, seconds * 1000);
+      };
+
+      toggle.hidden = false;
+      toggle.addEventListener('click', () => {
+        paused = !paused;
+        toggle.setAttribute('aria-label', (paused ? carousel.dataset.playLabel : carousel.dataset.pauseLabel) ?? '');
+        toggle.querySelector('[data-icon-pause]')?.toggleAttribute('data-off', paused);
+        toggle.querySelector('[data-icon-play]')?.toggleAttribute('data-off', !paused);
+        run();
+      });
+      const hold = (value: boolean) => () => {
+        holding = value;
+        run();
+      };
+      carousel.addEventListener('pointerenter', hold(true));
+      carousel.addEventListener('pointerleave', hold(false));
+      carousel.addEventListener('focusin', hold(true));
+      carousel.addEventListener('focusout', hold(false));
+      document.addEventListener('visibilitychange', run);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        run();
+      }).observe(carousel);
+      // A swipe or a click that moves the slide restarts the wait, so it is not cut short.
+      track.addEventListener('scrollend', run);
+    }
+
+    // The controls show while the visitor moves the pointer, touches or focuses the carousel, and
+    // fade out after a moment. They stay while one of them is under the pointer or has the keyboard.
+    // They also show once, for a few seconds, the first time the carousel comes into view.
+    let hideTimer = 0;
+    const busy = () => carousel.querySelector('.carousel__overlay :is(:hover, :focus-visible)') !== null;
+    const reveal = (seconds = 2.5) => {
+      carousel.setAttribute('data-active', '');
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(function hide() {
+        if (busy()) hideTimer = window.setTimeout(hide, 1000);
+        else carousel.removeAttribute('data-active');
+      }, seconds * 1000);
+    };
+    carousel.addEventListener('pointermove', () => reveal());
+    carousel.addEventListener('pointerdown', () => reveal());
+    carousel.addEventListener('focusin', () => reveal());
+    const intro = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      reveal(3.5);
+      intro.disconnect();
+    });
+    intro.observe(carousel);
+
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') goTo(current() - 1);
+      else if (event.key === 'ArrowRight') forward();
+      else return;
+      event.preventDefault();
+    });
+    update();
+  });
+</script>

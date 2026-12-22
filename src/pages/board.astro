@@ -1,0 +1,229 @@
+---
+// Buying guide: how to tell whether a board is the supported one before paying for it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComingSoonPage from '../components/ComingSoonPage.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { boardPage } from '../content/landing';
+import { comingSoon } from '../lib/flags';
+
+const { models, listing, seller, tips, closing } = boardPage;
+const sellerMessage = [
+  seller.greeting,
+  ...seller.questions.map((item, i) => `${i + 1}. ${item.question}`),
+  seller.farewell,
+].join('\n');
+---
+
+{comingSoon ? <ComingSoonPage /> : (
+<BaseLayout
+  title={boardPage.title}
+  description={boardPage.description}
+  path="/board"
+>
+  <SiteHeader />
+
+  <main>
+    <section class="section">
+      <div class="container board">
+        <header class="board__intro">
+          <h1>{boardPage.heading}</h1>
+          <p class="board__lead">{boardPage.lead}</p>
+        </header>
+
+        <h2>{models.heading}</h2>
+        <table class="board__table">
+          <thead>
+            <tr>
+              {models.columns.map((column) => <th scope="col">{column}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {models.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.model}</th>
+                <td>{row.touch}</td>
+                <td class:list={{ 'board__works': row.works }}>{row.verdict}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="board__note">{models.note}</p>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container board">
+        <h2>{listing.heading}</h2>
+        <ul class="board__list" role="list">
+          {listing.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container board">
+        <h2>{seller.heading}</h2>
+        <p class="board__lead">{seller.lead}</p>
+        <ol class="board__list">
+          {seller.questions.map((item) => (
+            <li>
+              <p class="board__question">{item.question}</p>
+              <p class="text-muted">{item.expected}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="board__copy">
+          <button type="button" class="button button--ghost" data-copy hidden>
+            {seller.copyLabel}
+          </button>
+          <p class="text-muted" role="status" data-copy-status></p>
+        </div>
+        <details class="board__message">
+          <summary>{seller.messageLabel}</summary>
+          <pre data-message>{sellerMessage}</pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container board">
+        <h2>{tips.heading}</h2>
+        <ul class="board__list" role="list">
+          {tips.items.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="board__closing">
+          {closing.text} <a href={`mailto:${closing.email}`}>{closing.email}</a>.
+        </p>
+        <p class="board__closing"><a href="/">&larr; {closing.backLabel}</a></p>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>
+)}
+
+<script>
+  import { boardPage } from '../content/landing';
+
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const message = document.querySelector<HTMLElement>('[data-message]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+
+  if (button && message && status) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(message.textContent ?? '');
+        status.textContent = boardPage.seller.copiedMessage;
+      } catch {
+        // No clipboard access: show the text so it can be selected by hand.
+        message.closest('details')!.open = true;
+        status.textContent = boardPage.seller.copyErrorMessage;
+      }
+    });
+  }
+</script>
+
+<style>
+  .board {
+    max-width: 56rem;
+  }
+
+  .board h2 {
+    margin-bottom: var(--space-6);
+  }
+
+  .board__intro {
+    margin-bottom: var(--space-16);
+  }
+
+  .board__lead {
+    margin-block: var(--space-5) var(--space-8);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .board__table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  .board__table th,
+  .board__table td {
+    padding: var(--space-4) var(--space-3) var(--space-4) 0;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+    text-align: left;
+  }
+
+  .board__table tbody th {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .board__works {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .board__note {
+    margin-top: var(--space-6);
+    color: var(--color-text-muted);
+  }
+
+  .board__list {
+    border-top: 1px solid var(--color-border);
+  }
+
+  ol.board__list {
+    list-style: decimal inside;
+  }
+
+  .board__list li {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    line-height: 1.7;
+  }
+
+  .board__question {
+    display: inline;
+    font-weight: 500;
+  }
+
+  .board__copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block: var(--space-8) var(--space-4);
+  }
+
+  .board__message summary {
+    cursor: pointer;
+    color: var(--color-text-muted);
+  }
+
+  .board__message pre {
+    margin-top: var(--space-4);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    white-space: pre-wrap;
+    font-family: var(--font-body, system-ui, sans-serif);
+    font-size: 0.875rem;
+  }
+
+  .board__closing {
+    margin-top: var(--space-8);
+  }
+
+  .board__closing a {
+    color: var(--color-accent);
+    overflow-wrap: anywhere;
+  }
+</style>

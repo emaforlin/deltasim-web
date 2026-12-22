@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ComingSoonPage from "../components/ComingSoonPage.astro";
+import Logo from "../components/Logo.astro";
+import { comingSoon } from "../lib/flags";
+---
+
+{
+  /* Con el flag activo, cualquier ruta inexistente también muestra "Próximamente"
+     (GitHub Pages sirve 404.html para rutas sin match). Así ninguna URL
+     expone contenido real mientras el flag está encendido. */
+}
+{
+  comingSoon ? (
+    <ComingSoonPage />
+  ) : (
+    <BaseLayout
+      title="Página no encontrada — Delta D0 by E22 Labs"
+      description="La página que buscás no existe."
+      path="/404"
+      noindex
+    >
+      <main class="notfound">
+        <div class="notfound__inner container">
+          <Logo class="notfound__logo" />
+          <p class="notfound__code font-mono">404</p>
+          <h1 class="notfound__title">Página no encontrada</h1>
+          <p class="notfound__lead text-muted">
+            La ruta que buscás no existe o se movió.
+          </p>
+          <a href="/" class="button button--primary">
+            Volver al inicio
+          </a>
+        </div>
+      </main>
+    </BaseLayout>
+  )
+}
+
+<style>
+  .notfound {
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    padding-block: var(--space-16);
+    text-align: center;
+  }
+
+  .notfound__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .notfound__logo {
+    margin-bottom: var(--space-4);
+  }
+
+  .notfound__code {
+    color: var(--color-accent);
+    letter-spacing: 0.25em;
+    font-size: 0.9rem;
+  }
+
+  .notfound__title {
+    font-size: clamp(1.75rem, 5vw + 0.5rem, 3rem);
+  }
+
+  .notfound__lead {
+    margin-bottom: var(--space-4);
+  }
+</style>
