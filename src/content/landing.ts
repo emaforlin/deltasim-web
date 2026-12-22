@@ -39,9 +39,13 @@ export const header = {
 
 export const hero = {
   tagline: "Armá tu propio dash de simracing.",
-  lead: "Comprás una placa de unos USD 50 y le instalás nuestro firmware, que es gratis y abierto. La Delta Companion App, con el editor de skins adentro, llega próximamente.",
+  lead: "Con una placa de unos USD 50 y le instalás nuestro firmware.",
   mono: "Un proyecto abierto, a bajo costo",
-  pieces: ["Firmware", "Companion App (próximamente)", "Diseños personalizados"],
+  pieces: [
+    "Firmware",
+    "Companion App (próximamente)",
+    "Diseños personalizados",
+  ],
   ctaLabel: "Ver el proyecto en GitHub",
   mediaAlt:
     "Prototipo del Delta D0 visto de tres cuartos, encendido, con la marcha, el delta y los tiempos de vuelta en pantalla",
@@ -52,26 +56,26 @@ export const hero = {
 /** The whole picture, right after the hero: four pieces that make one dash. `soon` marks what cannot be used yet. */
 export const ecosystem = {
   heading: "Un ecosistema para armar tu dash",
-  lead: "Cuatro piezas pensadas para trabajar juntas. La placa la ponés vos.",
+  lead: "Cuatro piezas pensadas para trabajar juntas.",
   items: [
     {
       title: "Firmware",
-      body: "Convierte la placa en un dash. Es gratis y abierto: el código está en GitHub y lo instalás por USB.",
+      body: "Convierte la placa en un dash.",
       soon: false,
     },
     {
       title: "Delta Companion App",
-      body: "La app de Windows que va a leer la telemetría del juego y mandársela al dash por USB. Hoy lo hace el exporter, un programa aparte que está en el mismo repo que el firmware.",
+      body: "La app de Windows, lee la telemetría del juego para mandarsela al dash por USB.",
       soon: true,
     },
     {
       title: "Editor de skins",
-      body: "Viene adentro de la app. Vas a diseñar tu pantalla arrastrando widgets, o a modificar una que te pasó otra persona.",
+      body: "Integrado en la app. Permite diseñar tu pantalla arrastrando widgets, o a modificar una que te pasó otra persona.",
       soon: true,
     },
     {
       title: "Actualizaciones",
-      body: "La app te va a avisar cuando haya una versión nueva del firmware, y la vas a instalar con un clic.",
+      body: "La app te va a avisa cuando haya una versión nueva del firmware, y la vas a instalar con un clic.",
       soon: true,
     },
   ],
@@ -80,11 +84,11 @@ export const ecosystem = {
 
 /** What the reader brings and what the project gives. The board is the only one the firmware accepts. */
 export const byoh = {
-  heading: "Vos ponés la placa, nosotros el software",
+  heading: "Vos ponés la placa, dejanos el software a nosotros",
   lead: "Comprás la placa por tu cuenta y le instalás Delta D0. El firmware es gratis y abierto.",
   columns: [
     {
-      title: "Vos ponés",
+      title: "Que necesitas comprar?",
       items: [
         "La placa Waveshare ESP32-S3-Touch-LCD-7B",
         "Una tarjeta microSD para guardar las skins",
@@ -93,11 +97,11 @@ export const byoh = {
       ],
     },
     {
-      title: "Nosotros ponemos",
+      title: "Que ofrecemos nostros?",
       items: [
         "El firmware, gratis y abierto, para convertirla en un dashboard funcional",
-        "El exporter, el programa de Windows que le manda los datos del simulador",
-        "La Delta Companion App, con el editor de skins adentro (próximamente)",
+        "La Delta Companion App, con el editor de skins adentro",
+        "Actualizaciones. Delta Companion App se encarga de notificarte y actualizar tu dash con cada version nueva que se publique (release).",
       ],
     },
   ],
@@ -161,7 +165,7 @@ export const features = {
   },
   simulators: {
     heading: "Soporta Assetto Corsa Competizione e iRacing",
-    body: "Estamos trabajando duro para sumar Assetto Corsa a los juegos soportados",
+    body: "... y estamos trabajando para sumar Assetto Corsa pronto.",
     imageAlt:
       "Dos autos GT3 oscuros con los faros encendidos, a la par en una curva al atardecer, con los pianos rojos y blancos en primer plano",
   },
@@ -310,7 +314,7 @@ export const roadmap = {
 };
 
 export const howItWorks = {
-  heading: "Cómo se arma hoy",
+  heading: "Cómo se construye?",
   steps: [
     {
       number: "1",
@@ -319,13 +323,13 @@ export const howItWorks = {
     },
     {
       number: "2",
-      heading: "Instalás el firmware",
-      body: "Bajás el código de GitHub, lo compilás con ESP-IDF, la herramienta gratuita del fabricante del chip, y lo grabás en la placa por USB. Los pasos están en el repo.",
+      heading: "Le instalás el firmware",
+      body: "Podes hacerlo mediante la app de escritorio o siguiendo los pasos del README.",
     },
     {
       number: "3",
-      heading: "Abrís el exporter y entrás a pista",
-      body: "Es un programa de Windows que también está en el repo. Le decís en qué puerto está el dash y, cuando arranca la sesión, aparecen los datos. Más adelante, de esto se va a ocupar la Companion App.",
+      heading: "Inicias Delta Companion App y entrás a pista",
+      body: "Elegís el puerto del dash y, cuando arranca la sesión, aparecen los datos.",
     },
   ],
 };
@@ -398,8 +402,8 @@ export const finalCta = {
   lead: "Ahí está el código, los pasos para instalarlo y lo que estamos haciendo ahora. Si encontrás un problema o tenés una idea, contanos en un issue.",
   links: [
     {
-      label: "Firmware y exporter",
-      description: "El código del dash y del programa que le manda los datos del simulador.",
+      label: "Firmware",
+      description: "El código del dash.",
       href: repos.dash,
     },
     {
@@ -440,8 +444,14 @@ export const downloadsPage = {
       title: "Firmware",
       status: "Archivo listo: próximamente",
       links: [
-        { label: "Ver los Releases en GitHub", href: `${repos.dash}/releases/` },
-        { label: "Cómo compilar el firmware", href: `${repos.dash}#esp-idf-firmware` },
+        {
+          label: "Ver los Releases en GitHub",
+          href: `${repos.dash}/releases/`,
+        },
+        {
+          label: "Cómo compilar el firmware",
+          href: `${repos.dash}#esp-idf-firmware`,
+        },
       ],
     },
     {
