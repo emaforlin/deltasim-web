@@ -163,7 +163,7 @@ export const features = {
     },
   },
   simulators: {
-    heading: "Soporta Assetto Corsa Competizione y iRacing",
+    heading: "Soporta Assetto Corsa Competizione e iRacing",
     body: "Estamos trabajando duro para sumar Assetto Corsa a los juegos soportados",
     imageAlt:
       "Dos autos GT3 oscuros con los faros encendidos, a la par en una curva al atardecer, con los pianos rojos y blancos en primer plano",

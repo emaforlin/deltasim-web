@@ -7,7 +7,7 @@ interface Props {
 const { class: className = '' } = Astro.props;
 ---
 
-<a href="/" class:list={['logo', className]} aria-label="Delta — inicio">
+<a href="/" class:list={['logo', className]} aria-label="Delta by E22 Labs — inicio">
   <svg
     class="logo__mark"
     viewBox="0 0 28 28"
@@ -24,7 +24,7 @@ const { class: className = '' } = Astro.props;
     />
   </svg>
   <span class="logo__wordmark">
-    <span class="logo__name">DELTA</span>
+    <span class="logo__name">DELTA</span>{' '}
     <span class="logo__sub">by E22 Labs</span>
   </span>
 </a>
