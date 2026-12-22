@@ -14,7 +14,7 @@
     "renders": "esbuild renders/cli.ts --bundle --platform=node --target=node22 --format=esm --external:sharp --log-level=warning --outfile=dist-renders/renders.mjs && node dist-renders/renders.mjs"
   },
   "dependencies": {
-    "astro": "^7.3.8"
+    "astro": "^7.4.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
