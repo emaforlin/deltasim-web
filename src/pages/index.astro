@@ -5,66 +5,65 @@ import SiteHeader from "../components/SiteHeader.astro";
 import Hero from "../components/Hero.astro";
 import Byoh from "../components/Byoh.astro";
 import Features from "../components/Features.astro";
-import Roadmap from "../components/Roadmap.astro";
+// import Roadmap from "../components/Roadmap.astro";
 import HowItWorks from "../components/HowItWorks.astro";
 import Faq from "../components/Faq.astro";
 import Glossary from "../components/Glossary.astro";
 import Ecosystem from "../components/Ecosystem.astro";
-import FinalCta from "../components/FinalCta.astro";
+// import FinalCta from "../components/FinalCta.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { meta } from "../content/landing";
 import { comingSoon } from "../lib/flags";
 ---
 
-{
-  comingSoon ? (
-    <ComingSoonPage />
-  ) : (
-    // Landing de Delta D0 by E22 Labs: hero con el enlace a GitHub, qué pone cada uno (BYOH), una sección por
-    // fortaleza, y después lo que viene, cómo funciona, FAQ y los repos.
-    <BaseLayout
-      title={meta.title}
-      description={meta.description}
-      ogImage={meta.ogImage}
-      path="/"
-    >
-      <SiteHeader />
+{comingSoon ? (
+  <ComingSoonPage />
+) : (
+  // Landing de Delta D0 by E22 Labs: hero con el enlace a GitHub, qué pone cada uno (BYOH), una sección por
+  // fortaleza, y después cómo funciona, FAQ y los repos.
+  <BaseLayout
+    title={meta.title}
+    description={meta.description}
+    ogImage={meta.ogImage}
+    path="/"
+  >
+    <SiteHeader />
 
-      <main>
-        <Hero />
-        <Ecosystem />
-        <Byoh />
-        <Features />
-        <Roadmap />
-        <HowItWorks />
-        <Glossary />
-        <Faq />
-        <FinalCta />
-      </main>
+    <main>
+      <Hero />
+      <Ecosystem />
+      <Byoh />
+      <Features />
+      {/* <Roadmap /> */}
+      <HowItWorks />
+      <Glossary />
+      <Faq />
+      {/* <FinalCta /> */}
+    </main>
 
-      <SiteFooter />
-    </BaseLayout>
-  )
-}
+    <SiteFooter />
+  </BaseLayout>
+)}
 
 <script>
   // Keep a tooltip inside the screen: shift it sideways when it would go past an edge.
   const margin = 8;
   const place = (term: Element) => {
-    const tip = term.querySelector<HTMLElement>('.term__tip');
+    const tip = term.querySelector<HTMLElement>(".term__tip");
     if (!tip) return;
-    tip.style.setProperty('--tip-shift', '0px');
+    tip.style.setProperty("--tip-shift", "0px");
     const box = tip.getBoundingClientRect();
     const over = margin - box.left;
     const under = box.right - (window.innerWidth - margin);
     const shift = over > 0 ? over : under > 0 ? -under : 0;
-    tip.style.setProperty('--tip-shift', `${shift}px`);
+    tip.style.setProperty("--tip-shift", `${shift}px`);
   };
-  document.querySelectorAll('.term').forEach((term) => {
-    term.addEventListener('mouseenter', () => place(term));
-    term.addEventListener('focus', () => place(term));
+  document.querySelectorAll(".term").forEach((term) => {
+    term.addEventListener("mouseenter", () => place(term));
+    term.addEventListener("focus", () => place(term));
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') (document.activeElement as HTMLElement | null)?.blur();
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape")
+      (document.activeElement as HTMLElement | null)?.blur();
   });
 </script>
