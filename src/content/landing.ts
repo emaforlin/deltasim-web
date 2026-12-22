@@ -426,37 +426,27 @@ export const footer = {
 
 /**
  * /downloads. Fixed links only: the page asks GitHub for nothing. `status` says whether there is
- * something to download; when the first firmware release is out, reword its status, its body and the lead.
+ * something to download; when the first firmware release is out, reword its status and the lead.
  * The Companion App gets a link when it exists: it will be released from a repository of its own.
  */
 export const downloadsPage = {
   title: "Descargas — Delta D0 by E22 Labs",
   description:
-    "Dónde conseguir el firmware de Delta D0 y el exporter, qué se puede usar hoy y qué llega más adelante.",
+    "Dónde conseguir el firmware de Delta D0, qué se puede usar hoy y qué llega más adelante.",
   heading: "Descargas",
-  lead: "Todo el software es gratis. Todavía no hay archivos listos para bajar: por ahora el firmware y el exporter se compilan desde el código, que está en GitHub con los pasos.",
+  lead: "Todo el software es gratis. Todavía no hay archivos listos para bajar: por ahora el firmware se compila desde el código, que está en GitHub con los pasos.",
   items: [
     {
       title: "Firmware",
       status: "Archivo listo: próximamente",
-      body: "Es lo que convierte la placa en un dash. Las versiones listas para instalar se van a publicar en los Releases del repo. Mientras tanto, lo compilás con ESP-IDF y lo grabás por USB.",
       links: [
         { label: "Ver los Releases en GitHub", href: `${repos.dash}/releases/` },
         { label: "Cómo compilar el firmware", href: `${repos.dash}#esp-idf-firmware` },
       ],
     },
     {
-      title: "Exporter",
-      status: "Por ahora, desde el código",
-      body: "El programa de Windows que lee los datos del simulador y se los manda al dash por USB. Es el que se usa hoy, hasta que esté la Companion App, y también se compila desde el repo.",
-      links: [
-        { label: "Cómo compilar el exporter", href: `${repos.dash}#telemetry-exporter-windows` },
-      ],
-    },
-    {
       title: "Delta Companion App",
       status: "Próximamente",
-      body: "Va a reemplazar al exporter y a traer adentro el editor de skins, que no se baja aparte. Está en desarrollo.",
       links: [],
     },
   ],
