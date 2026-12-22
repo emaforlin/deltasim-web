@@ -27,9 +27,15 @@ const many = slides.length > 1;
   data-play-label={showcase.play}
 >
   <div class="carousel__stage">
-    <ul class="carousel__track" role="list" tabindex={many ? 0 : undefined} data-track>
+    <div
+      class="carousel__track"
+      role={many ? 'group' : undefined}
+      aria-label={many ? showcase.label : undefined}
+      tabindex={many ? 0 : undefined}
+      data-track
+    >
       {slides.map((slide, i) => (
-        <li
+        <div
           class="carousel__slide"
           role={many ? 'group' : undefined}
           aria-roledescription={many ? 'slide' : undefined}
@@ -40,9 +46,9 @@ const many = slides.length > 1;
             <strong>{slide.name}</strong>
             <span>{slide.blurb}</span>
           </p>
-        </li>
+        </div>
       ))}
-    </ul>
+    </div>
 
     {many && (
       <div class="carousel__overlay">

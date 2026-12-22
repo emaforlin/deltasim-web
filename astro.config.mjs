@@ -4,6 +4,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://delta.e22labs.com',
+  // board.html, not board/index.html: GitHub Pages then answers /board itself instead of redirecting
+  // to /board/, so the canonical URLs and the sitemap name the final address.
+  build: { format: 'file' },
   fonts: [
     {
       provider: fontProviders.google(),
